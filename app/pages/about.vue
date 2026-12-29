@@ -7,7 +7,7 @@
         </div>
         <AboutWork />
         <div class="flex flex-col gap-6">
-            <AboutStory v-for="(story, index) in ABOUT_STORIES" :key="story.title" v-bind="story" :reverse="index % 2 === 0" />
+            <AboutStory v-for="story in ABOUT_STORIES" :key="story.title" v-bind="story" />
         </div>
     </div>
 </template>

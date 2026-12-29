@@ -71,10 +71,12 @@ const items = useTemplateRef<HTMLElement[]>('items');
 const indicator = ref<{ translate: string, width: string }>();
 
 // Not aria-current: NuxtLink updates it later, and the indicator would lag behind.
-const { currentRoute } = useRouter();
-// The address may end in a slash (/about/).
+const router = useRouter();
+// The page being opened: on a slow connection the menu answers the tap before the page is ready.
+const nextPath = ref<string>();
 const activeIndex = computed(() => {
-    const path = currentRoute.value.path.replace(/(.)\/$/, '$1');
+    // The address may end in a slash (/about/).
+    const path = (nextPath.value ?? router.currentRoute.value.path).replace(/(.)\/$/, '$1');
     return NAV_ITEMS.findIndex(({ to }) => to === path);
 });
 
@@ -89,10 +91,19 @@ watch(activeIndex, placeIndicator);
 
 // Sizes change when the web font loads.
 let observer: ResizeObserver | undefined;
+const stopListening: (() => void)[] = [];
 onMounted(() => {
+    stopListening.push(
+        router.beforeEach((to) => { nextPath.value = to.path; }),
+        router.afterEach(() => { nextPath.value = undefined; }),
+        router.onError(() => { nextPath.value = undefined; }),
+    );
     placeIndicator();
     observer = new ResizeObserver(placeIndicator);
     if (list.value) observer.observe(list.value);
 });
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+    observer?.disconnect();
+    stopListening.forEach(stop => stop());
+});
 </script>

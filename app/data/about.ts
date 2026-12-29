@@ -59,6 +59,21 @@ export const ABOUT_STORIES: AboutStory[] = [
         title: "When the tool didn't fit",
         text: 'A company was paying for a very limited SaaS. I replaced it with one built from scratch around its core business, and integrated it with its own platform.',
         motif: 'module',
+        reverse: true,
+    },
+    {
+        title: 'Every message, in real time',
+        text: 'That new product needed a live chat on the WhatsApp Business API. I built it so agents get the messages of the customer they are helping as they arrive, and answer from the same place.',
+        flow: {
+            steps: [
+                { title: 'WhatsApp', text: 'A customer sends a message.', icon: 'message' },
+                { title: 'Webhook', text: 'A service receives it from Meta.', icon: 'webhook' },
+                { title: 'RabbitMQ', text: 'It waits its turn in a queue.', icon: 'queue' },
+                { title: 'Backend', text: 'It takes the message and saves it in the database.', icon: 'server' },
+                { title: 'Agent', text: 'The message shows up at once, over WebSockets.', icon: 'agent' },
+            ],
+            reply: "The agent's answer goes back to the customer through Meta.",
+        },
     },
     {
         title: 'I solve my own problems too',

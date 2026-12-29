@@ -19,7 +19,7 @@ export const EXPERIENCE: Experience[] = [
     {
         company: "Unergy",
         motif: "solar",
-        logos: ["Nuxt", "Django", "PostgreSQL", "Docker", "AWS", "GCP", "Claude"],
+        logos: ["Nuxt", "Flutter", "Django", "PostgreSQL", "Docker", "AWS", "GCP", "Claude"],
         roles: [
             {
                 role: "Lead Software Developer",

@@ -30,6 +30,9 @@ export default defineNuxtConfig({
     // about.html, not about/index.html (see payloadExtraction).
     prerender: { routes: ['/'], crawlLinks: true, autoSubfolderIndex: false },
   },
+  // Pictures keep their name when they change, so browsers keep them for a day, not forever.
+  // Without this they are asked for again on every page change.
+  routeRules: Object.fromEntries(['/Hero/**', '/About/**', '/Showcase/**'].map(path => [path, { headers: { 'cache-control': 'public, max-age=86400' } }])),
   hooks: {
     // As a hook, so it reaches only the Worker, not the dev server or the prerenderer.
     'nitro:init'(nitro) {

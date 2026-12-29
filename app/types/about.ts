@@ -29,6 +29,23 @@ export interface AboutCard {
     motif: AboutMotif
 }
 
-export interface AboutStory extends AboutCard {
+/** Icon of a step: see `AboutFlow.vue`. */
+export type AboutFlowIcon = 'message' | 'webhook' | 'queue' | 'server' | 'agent'
+
+export interface AboutFlow {
+    steps: { title: string, text: string, icon: AboutFlowIcon }[]
+    /** What happens on the way back. */
+    reply: string
+}
+
+export interface AboutStory {
+    title: string
+    text: string
+    /** Drawing next to the text. */
+    motif?: AboutMotif
+    /** Puts the drawing on the left. */
+    reverse?: boolean
+    /** Steps shown under the text, instead of a drawing. */
+    flow?: AboutFlow
     link?: { label: string, to: string }
 }
