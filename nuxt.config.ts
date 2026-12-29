@@ -11,6 +11,11 @@ export default defineNuxtConfig({
       // Draw under the iPhone's notch and Safari's bars: docs/adr/0001.
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [{ name: 'theme-color', content: '#0a0a0a' }], // neutral-950
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
   // No generated about/ folder: on Windows it would merge with public/About and
