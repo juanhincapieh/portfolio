@@ -48,7 +48,7 @@ app/
 ├── components/
 │   ├── Hero/        Hero.vue reads data; HeroStatus, HeroHeading, HeroActions, HeroPortrait take props
 │   ├── Home/        Home page sections (HomeExperience, HomeExperienceRow)
-│   ├── Navbar/      Navbar + Links, Toggle, MobileMenu, CvButton
+│   ├── Navbar/      Navbar: one floating pill with every link, no menu
 │   ├── About/       About page (AboutIntro + AboutPhoto, Experience timeline, Skills grid)
 │   ├── Social/      SocialLinks
 │   ├── UIKit/       Design system: Button, Badge, BrandIcon, TechChip, ScrollHint, Slide
