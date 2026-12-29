@@ -14,14 +14,24 @@
             <!-- On phones, Home already does this -->
             <NuxtLink to="/" class="px-4 text-base font-semibold text-white max-md:hidden">juanhincapieh</NuxtLink>
 
-            <ul class="flex items-center gap-1">
-                <li v-for="item in NAV_ITEMS" :key="item.to">
+            <ul ref="list" class="relative flex items-center gap-1">
+                <!-- Slides to the current page's link -->
+                <li
+                    v-if="indicator"
+                    role="presentation"
+                    class="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-accent/10 duration-300 ease-out motion-safe:transition-[translate,width]"
+                    :style="indicator"
+                />
+
+                <li v-for="(item, index) in NAV_ITEMS" :key="item.to" ref="items" class="relative">
                     <NuxtLink
                         :to="item.to"
                         :class="[
                             LINK,
-                            'px-4 aria-[current=page]:bg-accent/10 aria-[current=page]:text-accent',
-                            'not-aria-[current=page]:text-white/70 not-aria-[current=page]:hover:text-white',
+                            'px-4',
+                            index === activeIndex ? 'text-accent' : 'text-white/70 hover:text-white',
+                            // Until the indicator is measured (server-rendered page)
+                            index === activeIndex && !indicator && 'bg-accent/10',
                         ]"
                     >
                         {{ item.label }}
@@ -54,5 +64,31 @@ import { PROFILE } from '~/data/profile';
 import { FileUser } from '@lucide/vue';
 
 // 44px tall: comfortable to tap.
-const LINK = 'flex h-11 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-accent';
+const LINK = 'flex h-11 items-center rounded-full transition-[color] duration-300 focus-visible:outline-2 focus-visible:outline-accent';
+
+const list = useTemplateRef<HTMLElement>('list');
+const items = useTemplateRef<HTMLElement[]>('items');
+const indicator = ref<{ translate: string, width: string }>();
+
+// Not aria-current: NuxtLink updates it later, and the indicator would lag behind.
+const { currentRoute } = useRouter();
+const activeIndex = computed(() => NAV_ITEMS.findIndex(({ to }) => to === currentRoute.value.path));
+
+function placeIndicator() {
+    const link = items.value?.[activeIndex.value];
+    indicator.value = link
+        ? { translate: `${link.offsetLeft}px 0`, width: `${link.offsetWidth}px` }
+        : undefined;
+}
+
+watch(activeIndex, placeIndicator);
+
+// Sizes change when the web font loads.
+let observer: ResizeObserver | undefined;
+onMounted(() => {
+    placeIndicator();
+    observer = new ResizeObserver(placeIndicator);
+    if (list.value) observer.observe(list.value);
+});
+onBeforeUnmount(() => observer?.disconnect());
 </script>
