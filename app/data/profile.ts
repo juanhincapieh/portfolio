@@ -3,7 +3,7 @@ import type { Profile } from '~/types/profile'
 export const PROFILE: Profile = {
     name: 'Juan Hincapie',
     role: 'Full Stack Engineer',
-    tagline: 'I build fast, polished web products, from the UI down to the infrastructure.',
+    tagline: 'I listen to a business problem and build the solution from start to finish.',
     careerStart: '2024-09',
     portrait: {
         src: '/Hero/juan.webp',

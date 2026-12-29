@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     // Not the default /_nuxt/: the first deploys let browsers cache 404s there for a year.
     buildAssetsDir: '/_app/',
     head: {
+      htmlAttrs: { lang: 'en' },
       // Draw under the iPhone's notch and Safari's bars: docs/adr/0001.
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [{ name: 'theme-color', content: '#0a0a0a' }], // neutral-950

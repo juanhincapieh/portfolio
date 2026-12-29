@@ -28,11 +28,5 @@ import { PROFILE } from '~/data/profile';
 
 const title = `${PROFILE.name} | ${PROFILE.role}`;
 
-useSeoMeta({
-    title,
-    description: PROFILE.tagline,
-    ogTitle: title,
-    ogDescription: PROFILE.tagline,
-    ogImage: PROFILE.portrait.src,
-});
+usePageSeo({ title, description: PROFILE.tagline, path: '/' });
 </script>

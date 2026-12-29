@@ -18,10 +18,5 @@ import { PROFILE } from '~/data/profile';
 
 const title = `${ABOUT_INTRO.title} | ${PROFILE.name}`;
 
-useSeoMeta({
-    title,
-    description: ABOUT_INTRO.description,
-    ogTitle: title,
-    ogDescription: ABOUT_INTRO.description,
-});
+usePageSeo({ title, description: ABOUT_INTRO.description, path: '/about' });
 </script>
