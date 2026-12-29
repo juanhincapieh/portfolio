@@ -2,11 +2,7 @@ import type { Profile } from '~/types/profile'
 
 export const PROFILE: Profile = {
     name: 'Juan Hincapie',
-    roles: [
-        'Full Stack Engineer',
-        'Web UI Developer',
-        'DevOps Enthusiast',
-    ],
+    role: 'Full Stack Engineer',
     tagline: 'I build fast, polished web products, from the UI down to the infrastructure.',
     careerStart: '2024-09',
     portrait: {

@@ -1,36 +1,42 @@
 <template>
-    <section
-        class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16"
-        aria-labelledby="home-experience-title"
-    >
-        <!-- Left: pinned below the navbar while the list scrolls (desktop only) -->
-        <header class="flex flex-col gap-4 lg:sticky lg:top-36 lg:self-start">
-            <h2 id="home-experience-title" class="text-3xl font-extrabold text-white sm:text-4xl">
-                {{ HOME_EXPERIENCE.title }}
-            </h2>
-            <p class="max-w-sm text-muted">
-                {{ HOME_EXPERIENCE.intro }}
-            </p>
+    <section class="flex flex-col gap-10" aria-labelledby="home-experience-title">
+        <header class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div class="flex flex-col gap-3">
+                <h2 id="home-experience-title" class="text-4xl font-extrabold text-white sm:text-5xl">
+                    {{ HOME_EXPERIENCE.title }}
+                </h2>
+                <p class="text-lg text-muted">
+                    {{ HOME_EXPERIENCE.intro }}
+                </p>
+            </div>
+
+            <Button
+                :to="HOME_EXPERIENCE.link.to"
+                size="lg"
+                variant="ghost"
+                :icon="ArrowRight"
+                class="shrink-0 self-start font-mono sm:self-auto hover:[&_svg]:translate-x-0.5"
+            >
+                {{ HOME_EXPERIENCE.link.label }}
+            </Button>
         </header>
 
-        <!-- Right: one entry per role (gap-10 leaves room for the divider in HomeExperienceRow) -->
-        <ol class="flex flex-col gap-10">
-            <HomeExperienceRow
-                v-for="entry in entries"
-                :key="`${entry.company}-${entry.role}`"
-                :start-date="entry.startDate"
-                :end-date="entry.endDate"
-                :role="entry.role"
-                :company="entry.company"
-                :description="entry.description"
-                :technologies="entry.technologies"
+        <ol class="flex flex-col gap-6">
+            <HomeExperienceCompany
+                v-for="experience in EXPERIENCE"
+                :key="experience.company"
+                v-bind="experience"
             />
         </ol>
     </section>
 </template>
 
 <script setup lang="ts">
-import { HOME_EXPERIENCE } from '~/data/home';
+import { ArrowRight } from '@lucide/vue';
 
-const entries = getRoleEntries();
+// UIKit
+import { Button } from '~/components/UIKit/Button';
+
+import { EXPERIENCE } from '~/data/experience';
+import { HOME_EXPERIENCE } from '~/data/home';
 </script>

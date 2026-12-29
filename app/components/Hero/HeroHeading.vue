@@ -1,35 +1,16 @@
 <template>
-    <div class="flex flex-col gap-2">
-        <p class="text-lg text-muted sm:text-xl">Hi, I'm</p>
-        <h1 class="text-5xl leading-[1.05] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl">
-            {{ name }}
+    <div class="flex flex-col gap-5">
+        <h1 class="text-6xl leading-[0.95] font-black tracking-tighter text-white sm:text-8xl xl:text-9xl">
+            <!-- One word per line, to go larger -->
+            <span v-for="word in name.split(' ')" :key="word" class="block">{{ word }} </span>
         </h1>
-        <p class="text-2xl font-semibold sm:text-3xl lg:text-4xl">
-            <!-- Typing effect is client-only; the server renders the first role. -->
-            <ClientOnly>
-                <TextType
-                    as="span"
-                    :text="roles"
-                    :text-colors="['var(--color-accent)']"
-                    :typing-speed="60"
-                    :pause-duration="2200"
-                    cursor-character="_"
-                    cursor-class-name="text-accent"
-                />
-                <template #fallback>
-                    <span class="text-accent">{{ roles[0] }}</span>
-                </template>
-            </ClientOnly>
-        </p>
+        <p class="text-2xl font-semibold text-accent sm:text-3xl">{{ role }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
-// VueBits
-import TextType from '~/components/VueBits/TextAnimations/TextType.vue';
-
 defineProps<{
     name: string
-    roles: string[]
+    role: string
 }>();
 </script>

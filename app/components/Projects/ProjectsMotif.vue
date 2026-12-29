@@ -27,8 +27,8 @@
             <path :d="PLANE" transform="translate(410 14) rotate(90) scale(1.3)" vector-effect="non-scaling-stroke" />
         </g>
 
-        <!-- Lotus, as in the Serenus logo -->
-        <g v-else transform="translate(300 420) scale(.75)">
+        <!-- Lotus, as in the Serenus logo. Sits below the tech logos, lower where the column is narrow -->
+        <g v-else transform="translate(318 472) scale(.52)" class="lg:max-xl:translate-y-16">
             <path
                 v-for="petal in LOTUS"
                 :key="petal.turn"

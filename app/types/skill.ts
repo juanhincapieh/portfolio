@@ -1,7 +1,7 @@
 export interface Skill {
     logo: string
     label: string
-    /** Brand-inspired color, light enough to read on the dark background. Used by TechChip. */
+    /** Brand-inspired color, light enough to read on the dark background. Used by TechLogo. */
     color: string
 }
 

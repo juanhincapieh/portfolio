@@ -35,7 +35,10 @@
             />
 
             <div class="flex flex-col gap-2">
-                <h2 class="text-2xl font-bold text-white sm:text-3xl">{{ title }}</h2>
+                <h2 class="text-2xl font-bold text-white sm:text-3xl">
+                    <img v-if="logo" v-bind="logo" :alt="title" class="mb-2">
+                    <template v-else>{{ title }}</template>
+                </h2>
                 <p class="text-pretty text-lg leading-relaxed text-white/70">{{ summary }}</p>
             </div>
 
@@ -49,11 +52,7 @@
                 </li>
             </ul>
 
-            <ul class="flex flex-wrap gap-2" aria-label="Technologies">
-                <li v-for="skill in technologies.map(getSkill)" :key="skill.label">
-                    <TechChip :label="skill.label" :color="skill.color" />
-                </li>
-            </ul>
+            <TechLogoList :names="technologies" class="mt-1" />
 
             <div class="flex flex-wrap gap-x-6">
                 <a v-if="url" :href="url" target="_blank" rel="noopener noreferrer" :class="LINK">
@@ -80,7 +79,7 @@
 <script setup lang="ts">
 // UIKit
 import { BrandIcon } from '~/components/UIKit/BrandIcon';
-import { TechChip } from '~/components/UIKit/TechChip';
+import { TechLogoList } from '~/components/UIKit/TechLogo';
 
 import type { Project } from '~/types/project';
 

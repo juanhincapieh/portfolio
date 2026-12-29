@@ -112,7 +112,7 @@ export const SKILLS: SkillGroups = {
         },
         {
             logo: "/About/Skills/Backend/dotnet.svg",
-            label: "DotNet",
+            label: ".NET",
             color: "#8B7CF6"
         },
         {
@@ -229,7 +229,7 @@ export const SKILLS: SkillGroups = {
     ]
 }
 
-/** Colors for technologies that appear in projects or roles but not in the Skills grid. */
+/** Colors for technologies with a `TechLogo` but not in the Skills grid. */
 export const EXTRA_COLORS: Record<string, string> = {
     'Three.js': '#049EF4',
     'GSAP': '#88CE02',
@@ -237,5 +237,6 @@ export const EXTRA_COLORS: Record<string, string> = {
     'Celery': '#A9CC54',
     'Redis': '#FF5A4F',
     'Gemini': '#9B8CFF',
-    'Miro': '#FFD02F',
+    'Bootstrap': '#A47BEA',
+    'Claude': '#D97757',
 }

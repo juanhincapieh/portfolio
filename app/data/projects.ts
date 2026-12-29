@@ -25,6 +25,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: 'Solara',
+        logo: { src: '/Showcase/solara-logo.svg', width: 145, height: 34 },
         summary: 'A private, invitation-only app that finds extremely cheap flights from any airport.',
         highlights: [
             'Flexible dates across months, sorted by total price in Colombian pesos',
@@ -41,6 +42,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: 'Serenus',
+        logo: { src: '/Showcase/serenus-logo.webp', width: 150, height: 44 },
         summary: 'A platform that helps universities in Medellín detect early signs of academic stress.',
         highlights: [
             'Winner of the OmegaLab 2025 hackathon by NOVA EAFIT and Globant',

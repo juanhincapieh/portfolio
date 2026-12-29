@@ -13,8 +13,7 @@ export interface Portrait {
 
 export interface Profile {
     name: string
-    /** Rotated in the Hero, first one is shown before hydration. */
-    roles: string[]
+    role: string
     tagline: string
     /** First professional role, as `YYYY-MM`. Used to compute years of experience. */
     careerStart: string
@@ -27,9 +26,4 @@ export interface Profile {
 export interface ProfileStat {
     value: string
     label: string
-}
-
-export interface CurrentRole {
-    role: string
-    company: string
 }

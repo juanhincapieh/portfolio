@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
         <!-- hover:[&_svg]: nudges the arrow right on hover -->
         <Button
             to="/projects"
@@ -10,14 +10,7 @@
         >
             View Projects
         </Button>
-        <Button
-            to="/about"
-            size="lg"
-            variant="ghost"
-            class="font-mono"
-        >
-            About Me
-        </Button>
+        <SocialLinks :socials="socials" />
     </div>
 </template>
 
@@ -27,4 +20,10 @@ import { Button } from '~/components/UIKit/Button';
 
 // Icons
 import { ArrowRight } from '@lucide/vue';
+
+import type { Social } from '~/types/profile';
+
+defineProps<{
+    socials: Social[]
+}>();
 </script>

@@ -8,7 +8,7 @@ export const ABOUT_INTRO: AboutIntro = {
     title: 'About me',
     paragraphs: [
         "I'm Juan, a Full Stack Software Engineer based in Medellín, Colombia. I like building products end to end: from the interface people use to the APIs and infrastructure that keep it running.",
-        'Today I work as a Web UI Developer at Globant. Before that, at Unergy, I grew from Frontend Developer to Software Developer, building Nuxt and Flutter apps, Django and Express APIs, and the CI/CD pipelines, Docker setups and cloud networks behind them.',
+        'Today I work as a Software Engineer at Globant. Before that, at Unergy, I grew from Frontend Developer to Lead Software Developer, building Nuxt and Flutter apps, Django and Express APIs, and the CI/CD pipelines, Docker setups and cloud networks behind them.',
         'It all started at Universidad Nacional de Colombia, where I led the development of a university web platform as Scrum Master, and later mentored student teams as a teaching assistant in Software Engineering.',
     ],
     photo: {

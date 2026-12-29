@@ -1,7 +1,7 @@
 <template>
     <div class="flex flex-col">
         <!-- isolate: keeps HeroBackground's -z-10 above the page background -->
-        <div class="relative isolate flex min-h-dvh items-center pt-32 pb-24 lg:pt-28">
+        <div class="relative isolate flex min-h-dvh items-center pt-28 pb-24">
             <HeroBackground />
             <Hero class="w-full" />
 
@@ -26,7 +26,7 @@ import { Slide } from '~/components/UIKit/Slide';
 
 import { PROFILE } from '~/data/profile';
 
-const title = `${PROFILE.name} | ${PROFILE.roles[0]}`;
+const title = `${PROFILE.name} | ${PROFILE.role}`;
 
 useSeoMeta({
     title,
