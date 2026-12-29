@@ -94,7 +94,7 @@ Always prefix animations with `motion-safe:`.
 ### UIKit
 
 - **Button**: `size` sm | md | lg (lg = 48px, lines up with social icons), `variant` default | outline | accent | ghost, `icon` (Lucide component, after the label), `to` (renders `NuxtLink`). For static files pass `external target="_blank"`. Opt-in arrow nudge: `class="hover:[&_svg]:translate-x-0.5"`.
-- **TechChip**: `label` + `color`; mono, rounded-xl, color tints border/background only. Colors come from `skills.ts` via `getSkill(label)`; unknown labels render neutral.
+- **TechChip**: `label` + `color`; mono, rounded-xl, color tints border/background only. Colors come from `skills.ts` via `getSkill(label)`; technologies outside the Skills grid get theirs from `EXTRA_COLORS`; unknown labels render neutral.
 - **Slide**: full-width panel with rounded top corners to separate a section from the one above.
 - **ScrollHint**: mouse icon linking to an anchor; hides after scrolling; shown only on `pointer-fine` devices.
 - **BrandIcon**: GitHub/LinkedIn/Instagram SVG paths, colored by `currentColor`.
@@ -103,6 +103,7 @@ Always prefix animations with `motion-safe:`.
 
 - **Skill**: add to `data/skills.ts` with `logo`, `label`, `color`. Logos are from the [skill-icons](https://github.com/tandpfun/skill-icons) set (256×256 tile, rounded corners), saved to `public/About/Skills/<Category>/<name>.svg`. Check downloaded SVGs for `<script>`, `on*=` handlers and external links before copying them in. Colors are brand-inspired but light enough to read on `neutral-950` (e.g. Django uses blue `#60A5FA` by request).
 - **Role**: add to `data/experience.ts` under its company, newest first. `technologies` labels should match `skills.ts` labels to get a color. `endDate: 'Present'` makes it the HeroStatus role.
+- **Project**: add to `data/projects.ts`: one-sentence `summary`, two or three `highlights`, and a 16:10 image saved as `public/Showcase/<name>-1440.webp` and `-800.webp`.
 - **Nav link**: `data/navigation.ts`.
 
 ## Gotchas

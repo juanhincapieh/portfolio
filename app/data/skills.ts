@@ -228,3 +228,14 @@ export const SKILLS: SkillGroups = {
         }
     ]
 }
+
+/** Colors for technologies that appear in projects or roles but not in the Skills grid. */
+export const EXTRA_COLORS: Record<string, string> = {
+    'Three.js': '#049EF4',
+    'GSAP': '#88CE02',
+    'Cloudflare': '#F6821F',
+    'Celery': '#A9CC54',
+    'Redis': '#FF5A4F',
+    'Gemini': '#9B8CFF',
+    'Miro': '#FFD02F',
+}
