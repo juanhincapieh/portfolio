@@ -69,6 +69,20 @@
     translate: -50% 0;
 }
 
+/*
+ * page-gutter → side padding of the page, wider where the iPhone's notch is
+ * on the side (landscape).
+ */
+@utility page-gutter {
+    --gutter: --spacing(6);
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+
+    @variant md {
+        --gutter: --spacing(12);
+    }
+}
+
 /* Stagger: animation-delay-200 → starts 200ms later */
 @utility animation-delay-* {
     --animation-delay: calc(--value(integer) * 1ms);
@@ -88,6 +102,11 @@
 }
 
 @layer base {
+    /* Shown past the ends of the page and behind Safari's bars. */
+    html {
+        background-color: var(--color-neutral-950);
+    }
+
     body {
         font-family: var(--font-sans);
     }

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal portfolio for Juan Hincapie (Full Stack Software Engineer). Nuxt 4 + Tailwind CSS v4, dark theme with a lavender accent, deployed on Vercel.
+Personal portfolio for Juan Hincapie (Full Stack Software Engineer). Nuxt 4 + Tailwind CSS v4, dark theme with a lavender accent, deployed on a Cloudflare Worker (`wrangler.jsonc`) at juanhincapieh.dev.
 
 ## Working with the owner
 
@@ -24,7 +24,9 @@ npx nuxt prepare
 npx -y -p vue-tsc@3 vue-tsc --noEmit -p .nuxt/tsconfig.app.json
 
 # Check server-rendered HTML after a build
-PORT=3123 node .output/server/index.mjs   # then curl http://localhost:3123/ and stop the server
+bun run preview --port 3123  # runs the Worker locally; curl http://localhost:3123/ and stop it
+
+bun run deploy               # build and publish to juanhincapieh.dev
 ```
 
 Windows + Git Bash: "LF will be replaced by CRLF" warnings are harmless. Files may have CRLF endings; in regexes use `[ \t]` instead of `\s` for indentation so you don't swallow line breaks.
@@ -105,6 +107,8 @@ Always prefix animations with `motion-safe:`.
 
 ## Gotchas
 
+- **Nothing `fixed` or `sticky` may touch the top or bottom screen edge on touch devices**, or iOS Safari paints a solid band behind its bars. See `docs/adr/0001-iphone-edge-to-edge.md`.
+- **404s are never cached** (`server/worker.ts`, attached in `nuxt.config.ts`). Nitro gives missing build files a one-year cache, which left browsers without scripts after a deploy.
 - **Tailwind v4 is configured in CSS.** `tailwind.config.ts` is a stale v3 leftover and is ignored; plugins would need `@plugin` in `main.css`. `scrollbar-hide` on `pages/about.vue` currently does nothing.
 - **Radius scale stops at `rounded-4xl`.** `rounded-6xl` etc. generate no CSS unless a `--radius-*` token is added.
 - **The `animation` shorthand resets `animation-delay`**, and variant utilities are emitted later in the CSS. That's why `--animate-*` tokens are in `@theme inline` and read `var(--animation-delay)`.

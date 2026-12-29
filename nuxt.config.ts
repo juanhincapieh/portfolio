@@ -1,8 +1,35 @@
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  app: {
+    // Not the default /_nuxt/: the first deploys let browsers cache 404s there for a year.
+    buildAssetsDir: '/_app/',
+    head: {
+      // Draw under the iPhone's notch and Safari's bars: docs/adr/0001.
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      meta: [{ name: 'theme-color', content: '#0a0a0a' }], // neutral-950
+    },
+  },
+  // No generated about/ folder: on Windows it would merge with public/About and
+  // break its image paths, which are case-sensitive once deployed.
+  experimental: { payloadExtraction: false },
+  // Runs on a Cloudflare Worker; name and domain are in wrangler.jsonc.
+  nitro: {
+    preset: 'cloudflare_module',
+    cloudflare: { deployConfig: true, nodeCompat: true },
+    // Linked pages are built ahead and served as static files.
+    // about.html, not about/index.html (see payloadExtraction).
+    prerender: { routes: ['/'], crawlLinks: true, autoSubfolderIndex: false },
+  },
+  hooks: {
+    // As a hook, so it reaches only the Worker, not the dev server or the prerenderer.
+    'nitro:init'(nitro) {
+      if (!nitro.options.dev) nitro.options.entry = fileURLToPath(new URL('./server/worker.ts', import.meta.url))
+    },
+  },
   // Registers <VueLenis> and useLenis() (smooth scrolling).
   modules: ['lenis/nuxt'],
   css: ['lenis/dist/lenis.css', './app/assets/css/main.css'],

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Nitro adds `main` and `assets` to this during `bun run build`.
+  "name": "portfolio",
+  "compatibility_date": "2025-07-15",
+  "send_metrics": false,
+
+  // The only address. Cloudflare creates its DNS record and certificate.
+  "routes": [{ "pattern": "juanhincapieh.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "observability": { "enabled": true }
+}

@@ -4,7 +4,7 @@
     <!-- Smooth scrolling for the whole page (off when the user prefers reduced motion). -->
     <VueLenis root :options="LENIS_OPTIONS" />
 
-    <div class="flex flex-col max-w-7xl mx-auto w-full px-6 md:px-12">
+    <div class="flex flex-col max-w-7xl mx-auto w-full page-gutter">
         <Navbar />
         <NuxtRouteAnnouncer />
         <NuxtPage/>
