@@ -29,7 +29,7 @@
                 v-if="motif"
                 :name="motif"
                 :class="[
-                    'absolute -z-10 max-lg:-right-10 max-lg:-bottom-6 max-lg:w-64 lg:top-1/2 lg:w-120 lg:-translate-y-1/2',
+                    'absolute -z-10 max-lg:-right-6 max-lg:-bottom-6 max-lg:w-64 lg:top-1/2 lg:w-120 lg:-translate-y-1/2',
                     flipped ? 'lg:-left-28' : 'lg:-right-28',
                 ]"
             />

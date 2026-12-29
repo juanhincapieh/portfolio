@@ -125,6 +125,9 @@
     /* Shown past the ends of the page and behind Safari's bars. */
     html {
         background-color: var(--color-neutral-950);
+        /* The page never moves sideways. app.vue clips too, but Safari may still scroll. */
+        overflow-x: hidden;
+        overscroll-behavior-x: none;
     }
 
     body {
