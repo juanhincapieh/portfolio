@@ -102,7 +102,7 @@ Always prefix animations with `motion-safe:`.
 ## Adding content
 
 - **Skill**: add to `data/skills.ts` with `logo`, `label`, `color`. Logos are from the [skill-icons](https://github.com/tandpfun/skill-icons) set (256×256 tile, rounded corners), saved to `public/About/Skills/<Category>/<name>.svg`. Check downloaded SVGs for `<script>`, `on*=` handlers and external links before copying them in. Colors are brand-inspired but light enough to read on `neutral-950` (e.g. Django uses blue `#60A5FA` by request).
-- **Page**: call `usePageSeo({ title, description, path })` for the search and sharing (Open Graph) tags. The share picture is `public/og.jpg`, made from `docs/og-image.html`.
+- **Page**: call `usePageSeo({ title, description, path })` for the search and sharing (Open Graph) tags, and add its address to `public/sitemap.xml`. The share picture is `public/og.jpg`, made from `docs/og-image.html`.
 - **Role**: add to `data/experience.ts` under its company, newest first: one-sentence `summary` (Home) and full `description` (About). The company's `logos` are names from `techLogos.ts`.
 - **Project**: add to `data/projects.ts`: one-sentence `summary`, two or three `highlights`, an optional `logo` shown instead of the title, `technologies` (names from `techLogos.ts`), and a 16:10 image saved as `public/Showcase/<name>-1440.webp` and `-800.webp`.
 - **Nav link**: `data/navigation.ts`.

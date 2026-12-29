@@ -15,6 +15,8 @@ export interface Profile {
     name: string
     role: string
     tagline: string
+    /** Shown in search results and when someone shares the link. */
+    description: string
     /** First professional role, as `YYYY-MM`. Used to compute years of experience. */
     careerStart: string
     portrait: Portrait

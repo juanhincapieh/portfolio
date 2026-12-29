@@ -16,7 +16,8 @@
 import { ABOUT_INTRO, ABOUT_STORIES } from '~/data/about';
 import { PROFILE } from '~/data/profile';
 
-const title = `${ABOUT_INTRO.title} | ${PROFILE.name}`;
+const title = `About ${PROFILE.name} | ${PROFILE.role}`;
 
 usePageSeo({ title, description: ABOUT_INTRO.description, path: '/about' });
+usePersonSchema('profile');
 </script>

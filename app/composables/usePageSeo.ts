@@ -1,8 +1,5 @@
 import { PROFILE } from '~/data/profile';
 
-/** Links and pictures must be complete addresses: apps read them outside the site. */
-const SITE_URL = 'https://juanhincapieh.dev';
-
 interface PageSeo {
     title: string
     description: string

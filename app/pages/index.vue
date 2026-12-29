@@ -28,5 +28,6 @@ import { PROFILE } from '~/data/profile';
 
 const title = `${PROFILE.name} | ${PROFILE.role}`;
 
-usePageSeo({ title, description: PROFILE.tagline, path: '/' });
+usePageSeo({ title, description: PROFILE.description, path: '/' });
+usePersonSchema('website');
 </script>

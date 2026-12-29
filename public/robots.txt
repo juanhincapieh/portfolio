@@ -1,2 +1,4 @@
 User-Agent: *
 Disallow:
+
+Sitemap: https://juanhincapieh.dev/sitemap.xml

@@ -3,7 +3,7 @@
         <!-- The laptop stands on the top edge of the photo -->
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <h1 id="about-intro-title" class="text-4xl leading-[1.05] font-black tracking-tight text-white sm:pb-14 sm:text-6xl lg:text-7xl xl:text-8xl">
-                <span v-for="line in ABOUT_INTRO.headline" :key="line" class="block last:text-accent">{{ line }}</span>
+                <span v-for="line in ABOUT_INTRO.headline" :key="line" class="block last:text-accent">{{ `${line} ` }}</span>
             </h1>
             <AboutLaptop class="mt-2 mr-4 w-48 shrink-0 self-end text-accent sm:mt-0 sm:w-60 lg:mr-8 lg:w-80" />
         </div>

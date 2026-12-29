@@ -5,9 +5,8 @@ import type { AboutCard, AboutIntro, AboutStory } from '~/types/about'
  * DRAFT: written from the experience data; rewrite the texts in your own voice.
  */
 export const ABOUT_INTRO: AboutIntro = {
-    title: 'About me',
     headline: ['Software engineer.', 'Space lover.'],
-    description: "I'm Juan, a software engineer from Medellín. I listen to a business problem and build the solution from start to finish.",
+    description: "I'm Juan Hincapie, a software engineer from Medellín. I listen to a business problem and build the solution from start to finish.",
     paragraphs: [
         [
             { text: "I'm Juan, from Medellín. I listen to a " },

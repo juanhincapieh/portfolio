@@ -11,8 +11,6 @@ export interface AboutText {
 }
 
 export interface AboutIntro {
-    /** Page title in the browser and search results. */
-    title: string
     /** Large heading, one phrase per line. */
     headline: string[]
     /** Shown in search results. */
