@@ -8,6 +8,7 @@
         <Navbar />
         <NuxtRouteAnnouncer />
         <NuxtPage/>
+        <Footer />
     </div>
   </div>
 </template>

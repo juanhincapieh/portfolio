@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-24 pb-24 lg:gap-32">
+    <div class="flex flex-col gap-24 pb-32 lg:gap-32">
         <!-- isolate: keeps HeroBackground's -z-10 above the page background -->
         <div class="relative isolate pt-32">
             <HeroBackground />

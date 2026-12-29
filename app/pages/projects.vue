@@ -1,5 +1,5 @@
 <template>
-    <div class="pt-32 pb-24">
+    <div class="pt-32 pb-36 lg:pb-52">
         <Projects />
     </div>
 </template>

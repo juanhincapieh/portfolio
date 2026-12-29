@@ -49,6 +49,7 @@ app/
 │   ├── Hero/        Hero.vue reads data; HeroHeading, HeroActions, HeroPortrait take props; HeroBackground + HeroSky draw the night sky (canvas)
 │   ├── Home/        Home page sections (HomeExperience, HomeExperienceCompany, HomeExperienceMotif)
 │   ├── Navbar/      Navbar: one floating pill with every link, no menu
+│   ├── Footer/      Invitation to write on LinkedIn or by email, and the social links (texts in data/footer.ts)
 │   ├── About/       About page (AboutIntro + AboutLaptop + AboutPhoto over the Hero's sky, AboutWork, AboutStory; AboutMotif draws them). Experience and Skills are unused
 │   ├── Social/      SocialLinks
 │   ├── UIKit/       Design system: Button, Badge, BrandIcon, TechLogo, ScrollHint, Slide
