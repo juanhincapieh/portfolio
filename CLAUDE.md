@@ -41,7 +41,7 @@ app/
 │   ├── skills.ts        frontend/backend/devops/other; each skill has logo + label + color
 │   ├── navigation.ts    navbar links
 │   ├── home.ts          copy for home page sections (Experience title, intro, link)
-│   └── about.ts         About intro: title, paragraphs (draft, owner rewrites), 3:4 photo + fallback
+│   └── about.ts         About page texts (draft, owner rewrites): intro + wide photo with fallback, work cards, stories
 ├── types/         Types for the data (explicit `import type`)
 ├── utils/         Auto-imported plain functions (getProfileStats, getSkill)
 ├── composables/   Auto-imported Vue composables (useWindowScrolled, useMediaQuery, useScrollLock)
@@ -49,7 +49,7 @@ app/
 │   ├── Hero/        Hero.vue reads data; HeroHeading, HeroActions, HeroPortrait take props; HeroBackground + HeroSky draw the night sky (canvas)
 │   ├── Home/        Home page sections (HomeExperience, HomeExperienceCompany, HomeExperienceMotif)
 │   ├── Navbar/      Navbar: one floating pill with every link, no menu
-│   ├── About/       About page (AboutIntro + AboutPhoto, Experience timeline, Skills grid)
+│   ├── About/       About page (AboutIntro + AboutLaptop + AboutPhoto over the Hero's sky, AboutWork, AboutStory; AboutMotif draws them). Experience and Skills are unused
 │   ├── Social/      SocialLinks
 │   ├── UIKit/       Design system: Button, Badge, BrandIcon, TechLogo, ScrollHint, Slide
 │   └── VueBits/     Third-party (unused for now)
@@ -110,7 +110,7 @@ Always prefix animations with `motion-safe:`.
 
 - **Nothing `fixed` or `sticky` may touch the top or bottom screen edge on touch devices**, or iOS Safari paints a solid band behind its bars. See `docs/adr/0001-iphone-edge-to-edge.md`.
 - **404s are never cached** (`server/worker.ts`, attached in `nuxt.config.ts`). Nitro gives missing build files a one-year cache, which left browsers without scripts after a deploy.
-- **Tailwind v4 is configured in CSS.** `tailwind.config.ts` is a stale v3 leftover and is ignored; plugins would need `@plugin` in `main.css`. `scrollbar-hide` on `pages/about.vue` currently does nothing.
+- **Tailwind v4 is configured in CSS.** `tailwind.config.ts` is a stale v3 leftover and is ignored; plugins would need `@plugin` in `main.css`.
 - **Radius scale stops at `rounded-4xl`.** `rounded-6xl` etc. generate no CSS unless a `--radius-*` token is added.
 - **The `animation` shorthand resets `animation-delay`**, and variant utilities are emitted later in the CSS. That's why `--animate-*` tokens are in `@theme inline` and read `var(--animation-delay)`.
 - **Two utilities for the same property on one element** (e.g. `text-muted` + `text-white`) resolve by CSS order, not class order. For states use variants: `aria-[current=page]:`, `not-aria-[current=page]:hover:`.
@@ -123,7 +123,6 @@ Always prefix animations with `motion-safe:`.
 ## Known open items
 
 - `public/Files/cv.pdf` doesn't exist yet, so the "View CV" link 404s (`cvUrl` in `data/profile.ts`).
-- `public/About/juan.webp` (3:4 About photo) doesn't exist yet; `AboutPhoto` falls back to the Hero photo until it's added.
 - `pages/projects.vue` and `pages/contact.vue` are empty.
 - `HeroStats.vue`, `TextType.vue`, `GradientWaves.vue` and the `ogl` and `gsap` packages are unused; `ScrollHint`'s `label` prop is unused.
 - `README.md` is the Nuxt starter text.

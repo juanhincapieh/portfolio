@@ -3,9 +3,9 @@
         ref="image"
         :src="currentSrc"
         :alt="alt"
-        width="600"
-        height="800"
-        class="aspect-3/4 w-full rounded-3xl object-cover ring-1 ring-white/10"
+        width="1600"
+        height="900"
+        class="aspect-4/3 w-full rounded-3xl object-cover ring-1 ring-white/10 sm:aspect-video"
         @error="useFallback"
     >
 </template>

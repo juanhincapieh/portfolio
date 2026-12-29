@@ -72,7 +72,11 @@ const indicator = ref<{ translate: string, width: string }>();
 
 // Not aria-current: NuxtLink updates it later, and the indicator would lag behind.
 const { currentRoute } = useRouter();
-const activeIndex = computed(() => NAV_ITEMS.findIndex(({ to }) => to === currentRoute.value.path));
+// The address may end in a slash (/about/).
+const activeIndex = computed(() => {
+    const path = currentRoute.value.path.replace(/(.)\/$/, '$1');
+    return NAV_ITEMS.findIndex(({ to }) => to === path);
+});
 
 function placeIndicator() {
     const link = items.value?.[activeIndex.value];
