@@ -1,4 +1,4 @@
-import type { AboutCard, AboutIntro, AboutStory } from '~/types/about'
+import type { AboutBadge, AboutCard, AboutIntro, AboutStory } from '~/types/about'
 
 /**
  * About page.
@@ -82,3 +82,24 @@ export const ABOUT_STORIES: AboutStory[] = [
         link: { label: 'See Solara', to: '/projects' },
     },
 ]
+
+export const ABOUT_BADGES: { title: string, action: string, badges: AboutBadge[] } = {
+    title: 'Cloud training',
+    action: 'View badge',
+    badges: [
+        {
+            name: 'Google Cloud Fundamentals: Core Infrastructure',
+            issuer: 'Google Cloud',
+            date: 'June 2026',
+            url: 'https://www.skills.google/public_profiles/310bdfac-fe59-4c99-8342-d3356277b128/badges/25123544',
+            image: { src: '/About/Badges/google-cloud-fundamentals.webp', width: 440, height: 400 },
+        },
+        {
+            name: 'AWS Academy Cloud Foundations',
+            issuer: 'AWS',
+            date: 'May 2026',
+            url: 'https://www.credly.com/badges/ce28b675-1833-4466-b4ca-32116e674ebc',
+            image: { src: '/About/Badges/aws-cloud-foundations.webp', width: 378, height: 400 },
+        },
+    ],
+}

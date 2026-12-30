@@ -49,3 +49,12 @@ export interface AboutStory {
     flow?: AboutFlow
     link?: { label: string, to: string }
 }
+
+/** A finished course, with its badge and the public page that proves it. */
+export interface AboutBadge {
+    name: string
+    issuer: string
+    date: string
+    url: string
+    image: { src: string, width: number, height: number }
+}

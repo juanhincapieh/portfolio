@@ -9,6 +9,7 @@
         <div class="flex flex-col gap-6">
             <AboutStory v-for="story in ABOUT_STORIES" :key="story.title" v-bind="story" />
         </div>
+        <AboutBadges />
     </div>
 </template>
 
